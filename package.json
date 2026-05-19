@@ -1,0 +1,16 @@
+{
+  "name": "projeto-to-do-sdd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "vitest run tests/unit --environment node --pool threads",
+    "serve:test": "node scripts/serve.mjs",
+    "test:e2e": "node scripts/run-cypress.mjs",
+    "cypress:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^15.15.0",
+    "vitest": "^4.1.6"
+  }
+}

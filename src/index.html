@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="todo-card" aria-labelledby="app-title">
+      <header class="app-header">
+        <p class="eyebrow">Organize seu dia</p>
+        <h1 id="app-title">To-Do List</h1>
+        <p class="app-description">
+          Adicione tarefas, acompanhe sua lista e prepare a base para evoluir a aplicacao.
+        </p>
+      </header>
+
+      <section class="task-creator" aria-labelledby="task-form-title">
+        <h2 id="task-form-title" class="section-title">Nova tarefa</h2>
+
+        <form class="task-form" novalidate data-cy="task-form">
+          <label class="input-label" for="task-input">Digite sua tarefa</label>
+          <div class="input-group">
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              placeholder="Ex.: Estudar JavaScript"
+              autocomplete="off"
+              data-cy="task-input"
+            >
+            <button type="submit" class="add-button" data-cy="add-task-button">Adicionar</button>
+          </div>
+          <div class="priority-field">
+            <label class="input-label" for="task-priority">Prioridade</label>
+            <select id="task-priority" name="priority" class="priority-select" data-cy="task-priority">
+              <option value="baixa">Baixa</option>
+              <option value="media" selected>Media</option>
+              <option value="alta">Alta</option>
+            </select>
+          </div>
+          <p class="helper-text" id="task-feedback" aria-live="polite" data-cy="task-feedback">
+            Digite uma tarefa para adiciona-la a lista.
+          </p>
+        </form>
+      </section>
+
+      <section class="task-list-section" aria-labelledby="task-list-title">
+        <div class="list-header">
+          <h2 id="task-list-title" class="section-title">Lista de tarefas</h2>
+          <span class="task-counter" aria-label="Quantidade de tarefas" data-cy="task-counter">0 tarefas</span>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filtrar tarefas por status" data-cy="filter-group">
+          <button type="button" class="filter-button is-active" data-filter="all" data-cy="filter-all">Todas</button>
+          <button type="button" class="filter-button" data-filter="pending" data-cy="filter-pending">Pendentes</button>
+          <button type="button" class="filter-button" data-filter="completed" data-cy="filter-completed">Concluidas</button>
+        </div>
+
+        <ul class="task-list" aria-live="polite" data-cy="task-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
